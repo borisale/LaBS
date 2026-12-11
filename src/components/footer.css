@@ -1,0 +1,11 @@
+.site-footer {
+  width: min(1180px, calc(100% - 48px));
+  margin: 28px auto 0;
+  padding: 24px 0;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+.site-footer a { color: var(--green); }
