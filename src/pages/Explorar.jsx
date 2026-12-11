@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useExplorar } from "../hooks/useExplorar";
 import { useLocalStorage } from "../hooks/useLocalStorage";
-import "./explorar.css";
+import "./Explorar.css";
 
 function plainText(value = "") {
   return value.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim();
@@ -25,7 +25,6 @@ export default function Explorar() {
     <main className="explore-page">
       <header className="page-heading">
         <div>
-          <p className="eyebrow">Biblioteca wger</p>
           <h1>Explorar ejercicios</h1>
         </div>
         <label className="search-box">

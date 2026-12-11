@@ -1,11 +1,12 @@
 import { NavLink } from "react-router-dom";
-import "./header.css";
+import "./Header.css";
+import logo from '../assets/logo.png';
 
 export default function Header() {
   return (
     <header className="site-header">
       <NavLink className="brand" to="/" aria-label="LaBS">
-        <span className="brand__mark">AF</span>
+       <img src={logo} alt="LaBS" width="90px" height="90px" />
       </NavLink>
       <nav className="site-nav" aria-label="Navegacion principal">
         <NavLink to="/">Inicio</NavLink>

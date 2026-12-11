@@ -1,6 +1,6 @@
 import './App.css';
-import Header from './components/header.jsx';
-import Footer from './components/footer.jsx';
+import Header from './components/Header.jsx';
+import Footer from './components/Footer.jsx';
 import { Outlet, ScrollRestoration } from "react-router-dom";
 
 function App() {
