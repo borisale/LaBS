@@ -1,4 +1,4 @@
-# API Fitness
+# LaBS
 
 Aplicacion React que consume la API publica de ejercicios de wger.
 
