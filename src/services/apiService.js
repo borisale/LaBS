@@ -1,5 +1,21 @@
 const WGER_BASE_URL = "https://wger.de/api/v2";
 
+function normalizeExercise(exercise, language) {
+  const languageId = language === "en" ? 2 : Number(language);
+  const translations = Array.isArray(exercise.translations)
+    ? exercise.translations
+    : [];
+  const translation =
+    translations.find((item) => item.language === languageId) ||
+    translations.find((item) => item.name || item.description);
+
+  return {
+    ...exercise,
+    name: exercise.name || translation?.name || "",
+    description: exercise.description || translation?.description || "",
+  };
+}
+
 export class ApiService {
   constructor(baseUrl = WGER_BASE_URL) {
     this.baseUrl = baseUrl;
@@ -26,7 +42,10 @@ export class ApiService {
       }
 
       const data = await response.json();
-      return data; // { count, next, previous, results }
+      return {
+        ...data,
+        results: data.results.map((exercise) => normalizeExercise(exercise, language)),
+      };
     } catch (error) {
       console.error("Error en ApiService.getExercises:", error);
       throw error;
@@ -45,6 +64,7 @@ export class ApiService {
         throw new Error(`HTTP ${response.status} al consultar ${url}`);
       }
 
-      return response.json();
+      const exercise = await response.json();
+      return normalizeExercise(exercise, "en");
   }
 }
