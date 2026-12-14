@@ -5,7 +5,22 @@ import { useLocalStorage } from "../hooks/useLocalStorage";
 import "./Explorar.css";
 
 function plainText(value = "") {
-  return value.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim();
+  return value
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function shortDescription(value = "") {
+  const text = plainText(value);
+  const firstSentence = text.match(/^(.+?[.!?])(?:\s|$)/)?.[1];
+
+  if (firstSentence && firstSentence.length <= 140) return firstSentence;
+  if (text.length <= 140) return text;
+
+  const cutoff = text.lastIndexOf(" ", 140);
+  return `${text.slice(0, cutoff > 0 ? cutoff : 140).trimEnd()}…`;
 }
 
 export default function Explorar() {
@@ -45,27 +60,45 @@ export default function Explorar() {
         <div className="exercise-grid">
           {exercises.map((exercise) => {
             const isSaved = saved.some((item) => item.id === exercise.id);
-            const description = plainText(exercise.description);
+            const description = shortDescription(exercise.description);
+            const images = Array.isArray(exercise.images) ? exercise.images : [];
+            const mainImage =
+              images.find((image) => image.is_main) || images[0];
+            const imageUrl =
+              mainImage?.thumbnails?.medium ||
+              mainImage?.thumbnails?.small ||
+              mainImage?.image;
+
             return (
               <article className="exercise-card" key={exercise.id}>
-                <div className="exercise-card__top">
-                  <span className="exercise-category">
-                    {exercise.category?.name || "Sin categoria"}
-                  </span>
-                  <button
-                    className={isSaved ? "save-button is-saved" : "save-button"}
-                    type="button"
-                    onClick={() => toggleSaved(exercise)}
-                    aria-label={isSaved ? "Quitar de mi rutina" : "Guardar en mi rutina"}
-                  >
-                    {isSaved ? "Guardado" : "Guardar"}
-                  </button>
+                {imageUrl && (
+                  <img
+                    className="exercise-card__image"
+                    src={imageUrl}
+                    alt={`Imagen de ${exercise.name || "ejercicio"}`}
+                    loading="lazy"
+                  />
+                )}
+                <div className="exercise-card__content">
+                  <div className="exercise-card__top">
+                    <span className="exercise-category">
+                      {exercise.category?.name || "Sin categoria"}
+                    </span>
+                    <button
+                      className={isSaved ? "save-button is-saved" : "save-button"}
+                      type="button"
+                      onClick={() => toggleSaved(exercise)}
+                      aria-label={isSaved ? "Quitar de mi rutina" : "Guardar en mi rutina"}
+                    >
+                      {isSaved ? "Guardado" : "Guardar"}
+                    </button>
+                  </div>
+                  <h2>{exercise.name || `Ejercicio ${exercise.id}`}</h2>
+                  {description && <p>{description}</p>}
+                  <Link className="card-link" to={`/rutinas/${exercise.id}`}>
+                    Ver detalles <span aria-hidden="true">-&gt;</span>
+                  </Link>
                 </div>
-                <h2>{exercise.name || `Ejercicio ${exercise.id}`}</h2>
-                <p>{description || "Consulta los detalles de este ejercicio."}</p>
-                <Link className="card-link" to={`/rutinas/${exercise.id}`}>
-                  Ver detalles <span aria-hidden="true">-&gt;</span>
-                </Link>
               </article>
             );
           })}
