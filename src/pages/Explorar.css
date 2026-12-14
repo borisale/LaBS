@@ -23,14 +23,16 @@
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--white);
-  padding: 22px;
+  overflow: hidden;
 }
+.exercise-card__image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.exercise-card__content { display: flex; flex: 1; flex-direction: column; padding: 22px; }
 .exercise-card__top { display: flex; justify-content: space-between; align-items: center; }
 .exercise-category { color: var(--green); font-size: 13px; font-weight: 700; }
 .save-button { border: 1px solid var(--line); border-radius: 999px; background: transparent; padding: 7px 12px; cursor: pointer; }
 .save-button.is-saved { background: var(--lime); border-color: var(--lime); }
-.exercise-card h2 { font-size: 21px; margin: 34px 0 10px; }
-.exercise-card p { color: var(--muted); line-height: 1.55; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.exercise-card h2 { font-size: 21px; margin: 20px 0 10px; }
+.exercise-card p { color: var(--muted); line-height: 1.55; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .card-link { margin-top: auto; padding-top: 20px; color: var(--green); font-weight: 700; text-decoration: none; }
 .status-message { padding: 32px 0; color: var(--muted); }
 .status-message--error { color: #9d2d2d; }

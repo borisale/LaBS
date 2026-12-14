@@ -6,6 +6,7 @@ Aplicacion React para explorar ejercicios y guardar una rutina personal.
 
 - Explora y busca ejercicios por nombre, categoria o descripcion.
 - Consulta el detalle de cada ejercicio en la API de [wger](https://wger.de/api/v2/exerciseinfo/).
+- Muestra la foto principal en las tarjetas y los vídeos disponibles en el detalle.
 - Guarda y quita ejercicios de la rutina, persistida en el navegador.
 
 La API devuelve el contenido traducido dentro de `translations`; se prioriza el castellano y se usa el ingles como alternativa cuando wger no tiene traduccion española.

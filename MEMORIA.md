@@ -9,6 +9,7 @@ LaBS es una aplicacion React + Vite para explorar ejercicios de wger y guardar u
 - `src/router.jsx` define inicio, catalogo, rutina y detalle.
 - `src/services/apiService.js` consulta `https://wger.de/api/v2/exerciseinfo/`.
 - wger entrega nombre y descripcion dentro de `translations`; el servicio prioriza castellano y usa ingles si no hay traduccion española.
+- Las fotos y los videos vienen en `images` y `videos`: se muestra la foto principal en el catalogo y los videos en el detalle.
 - La rutina se guarda en `localStorage` con la clave `api-fitness-routine`.
 
 ## Archivos clave

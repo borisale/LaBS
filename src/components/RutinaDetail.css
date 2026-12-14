@@ -26,3 +26,15 @@
   line-height: 1.75;
   margin-bottom: 28px;
 }
+.detail-videos {
+  display: grid;
+  gap: 16px;
+  margin: -8px 0 28px;
+}
+.detail-videos video {
+  display: block;
+  width: 100%;
+  max-height: 480px;
+  border-radius: 12px;
+  background: #000;
+}
