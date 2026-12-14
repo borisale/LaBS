@@ -20,23 +20,6 @@ export default function Inicio() {
         </div>
       </section>
 
-      <section className="feature-grid" aria-label="Funciones">
-        <article>
-          <span>01</span>
-          <h2>API conectada</h2>
-          <p>Consulta nombres, categorias, musculos y equipamiento actualizados.</p>
-        </article>
-        <article>
-          <span>02</span>
-          <h2>Busqueda sencilla</h2>
-          <p>Encuentra ejercicios por nombre, categoria o descripcion.</p>
-        </article>
-        <article>
-          <span>03</span>
-          <h2>Rutina local</h2>
-          <p>Guarda tus ejercicios favoritos en el navegador.</p>
-        </article>
-      </section>
     </main>
   );
 }

@@ -21,7 +21,7 @@ export default function Rutinas() {
           <p className="eyebrow">Tu seleccion</p>
           <h1>Mis rutinas</h1>
         </div>
-        <span className="routine-count">{saved.length} ejercicios</span>
+        <span className="routine-count">{saved.length} Ejercicios</span>
       </header>
 
       {saved.length === 0 ? (

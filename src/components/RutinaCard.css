@@ -1,0 +1,18 @@
+.routine-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  padding: 16px 18px;
+}
+.routine-item span { color: var(--green); font-size: 12px; font-weight: 700; }
+.routine-item h2 { margin: 4px 0 0; font-size: 18px; }
+.routine-item a { color: var(--green); font-weight: 700; text-decoration: none; }
+.routine-item button { border: 0; background: transparent; color: #9d2d2d; cursor: pointer; }
+@media (max-width: 600px) {
+  .routine-item { grid-template-columns: 1fr auto; }
+  .routine-item button { grid-column: 2; }
+}
