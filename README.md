@@ -1,13 +1,14 @@
 # LaBS
 
-Aplicacion React que consume la API publica de ejercicios de wger.
+Aplicacion React para explorar ejercicios y guardar una rutina personal.
 
-## Funciones
+## Funcionalidades
 
-- Consulta ejercicios desde `https://wger.de/api/v2/exerciseinfo/`
-- Busca ejercicios por nombre, categoria o descripcion
-- Muestra los detalles de cada ejercicio
-- Guarda una rutina localmente en `localStorage`
+- Explora y busca ejercicios por nombre, categoria o descripcion.
+- Consulta el detalle de cada ejercicio en la API de [wger](https://wger.de/api/v2/exerciseinfo/).
+- Guarda y quita ejercicios de la rutina, persistida en el navegador.
+
+La API devuelve el contenido traducido dentro de `translations`; se prioriza el castellano y se usa el ingles como alternativa cuando wger no tiene traduccion española.
 
 ## Desarrollo
 
@@ -15,3 +16,26 @@ Aplicacion React que consume la API publica de ejercicios de wger.
 npm install
 npm run dev
 ```
+
+Comprobaciones disponibles:
+
+```bash
+npm run lint
+npm run build
+```
+
+## Rutas
+
+- `/`: inicio
+- `/explorar`: catalogo de ejercicios
+- `/rutinas`: ejercicios guardados
+- `/rutinas/:id`: detalle del ejercicio
+
+## Estructura principal
+
+- `src/services/apiService.js`: comunicacion con wger y normalizacion de ejercicios.
+- `src/hooks/useExplorar.js`: carga y busqueda del catalogo.
+- `src/pages/`: vistas de la aplicacion.
+- `src/components/`: componentes reutilizables.
+
+Para mas contexto del proyecto, consulta [MEMORIA.md](./MEMORIA.md).

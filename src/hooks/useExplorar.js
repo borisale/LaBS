@@ -3,7 +3,7 @@ import { ApiService } from "../services/apiService";
 
 const api = new ApiService();
 
-export function useExplorar({ language = "en", limit = 24, search = "" } = {}) {
+export function useExplorar({ language = "es", limit = 24, search = "" } = {}) {
   const [exercises, setExercises] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

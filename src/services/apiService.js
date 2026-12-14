@@ -1,18 +1,20 @@
 const WGER_BASE_URL = "https://wger.de/api/v2";
+const LANGUAGE_IDS = { en: 2, es: 4 };
 
 function normalizeExercise(exercise, language) {
-  const languageId = language === "en" ? 2 : Number(language);
+  const languageId = LANGUAGE_IDS[language] ?? Number(language);
   const translations = Array.isArray(exercise.translations)
     ? exercise.translations
     : [];
   const translation =
     translations.find((item) => item.language === languageId) ||
+    translations.find((item) => item.language === LANGUAGE_IDS.en) ||
     translations.find((item) => item.name || item.description);
 
   return {
     ...exercise,
-    name: exercise.name || translation?.name || "",
-    description: exercise.description || translation?.description || "",
+    name: translation?.name || exercise.name || "",
+    description: translation?.description || exercise.description || "",
   };
 }
 
@@ -29,7 +31,7 @@ export class ApiService {
     });
 
     if (language !== undefined && language !== null) {
-      params.set("language", String(language));
+      params.set("language", String(LANGUAGE_IDS[language] ?? language));
     }
 
     const url = `${this.baseUrl}/exerciseinfo/?${params.toString()}`;
@@ -52,19 +54,19 @@ export class ApiService {
     }
   }
 
-  async getExercise(id) {
-      if (!id) {
-        throw new Error("Se necesita un id de ejercicio");
-      }
+  async getExercise(id, language = "es") {
+    if (!id) {
+      throw new Error("Se necesita un id de ejercicio");
+    }
 
-      const url = `${this.baseUrl}/exerciseinfo/${id}/?format=json`;
-      const response = await fetch(url);
+    const url = `${this.baseUrl}/exerciseinfo/${id}/?format=json`;
+    const response = await fetch(url);
 
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status} al consultar ${url}`);
-      }
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status} al consultar ${url}`);
+    }
 
-      const exercise = await response.json();
-      return normalizeExercise(exercise, "en");
+    const exercise = await response.json();
+    return normalizeExercise(exercise, language);
   }
 }
